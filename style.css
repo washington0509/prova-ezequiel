@@ -1,0 +1,146 @@
+.hidden { display: none !important; }
+
+body {
+    background-image: url(https://i.pinimg.com/736x/5e/e7/61/5ee76180e98f26c27be7752ad70a2f09.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#container {
+    text-align: center;
+}
+
+#field-aura {
+    display: flex;
+    align-items: center;
+    justify-content: center;  
+    flex-direction: column; 
+    background: rgba(25, 28, 48, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #84cc16;
+}
+
+#field-aura img {
+    width: 80px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.sapekas {
+    margin: 5px 0;
+}
+
+input.sapekas {
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    width: 200px;
+}
+
+button.sapekas {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #84cc16;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.portal-loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #064e3b;
+    border-top: 5px solid #84cc16;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.resultado-api {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    background: rgba(25, 28, 48, 0.9);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.char-card {
+    perspective: 1000px;
+    width: 110px;
+    height: 150px;
+    margin: 0 auto;
+    background: transparent;
+    border: none;
+}
+
+.char-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+}
+
+.char-card:not(.escondido) .char-inner {
+    transform: rotateY(180deg);
+}
+
+.char-verso, .char-frente {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 0.75rem;
+    box-sizing: border-box;
+}
+
+.char-verso {
+    background-color: #0f172a;
+    border: 2px solid #970505;
+}
+
+.char-frente {
+    background-color: #1e293b;
+    border: 2px solid #84cc16;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
+
+.char-frente img {
+    width: 90%;
+    height: auto;
+}
+
+.char-info h3 {
+    margin: 5px 0 0 0;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.certo {
+    pointer-events: none;
+    opacity: 0.5;
+}
